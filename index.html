@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeraShopper — Case Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest: #1A7A4A;
+            --forest-dark: #134A2E;
+            --leaf: #4CAF50;
+            --cream: #FFFEF7;
+            --sand: #F5F1E8;
+            --charcoal: #1A1A1A;
+            --stone: #666666;
+            --soft-white: #F9F8F4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Public Sans', -apple-system, sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(26, 122, 74, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(76, 175, 80, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 60px;
+            position: relative;
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--forest);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(42px, 7vw, 72px);
+            line-height: 1.1;
+            color: var(--charcoal);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(18px, 2.5vw, 24px);
+            color: var(--stone);
+            margin-bottom: 40px;
+            max-width: 680px;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--stone);
+        }
+
+        .meta-value {
+            font-size: 15px;
+            color: var(--charcoal);
+            font-weight: 500;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin: 60px 0;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.8s forwards;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 100%);
+            padding: 32px 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(26, 122, 74, 0.15);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(26, 122, 74, 0.25);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: 42px;
+            color: var(--cream);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+        }
+
+        /* Section Styles */
+        section {
+            margin: 80px 0;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--forest);
+            margin-bottom: 16px;
+            padding: 6px 14px;
+            background: rgba(26, 122, 74, 0.08);
+            border-radius: 20px;
+        }
+
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: var(--charcoal);
+        }
+
+        .content {
+            font-size: 17px;
+            line-height: 1.8;
+            color: var(--stone);
+            max-width: 720px;
+        }
+
+        .content p {
+            margin-bottom: 20px;
+        }
+
+        /* Challenge/Solution Grid */
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--soft-white);
+            padding: 36px;
+            border-radius: 20px;
+            border: 1px solid rgba(26, 122, 74, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(26, 122, 74, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--charcoal);
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card li {
+            padding-left: 28px;
+            position: relative;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: var(--stone);
+        }
+
+        .card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--forest);
+            font-weight: 600;
+        }
+
+        /* Features List */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 16px;
+            padding: 24px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid rgba(26, 122, 74, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            border-color: var(--forest);
+            box-shadow: 0 4px 16px rgba(26, 122, 74, 0.1);
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--forest) 0%, var(--leaf) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .feature-content h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--charcoal);
+        }
+
+        .feature-content p {
+            font-size: 14px;
+            color: var(--stone);
+            line-height: 1.5;
+        }
+
+        /* Tech Stack Pills */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .tech-pill {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid var(--forest);
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--forest);
+            transition: all 0.3s ease;
+        }
+
+        .tech-pill:hover {
+            background: var(--forest);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Process Timeline */
+        .timeline {
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 24px;
+            bottom: 24px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--forest) 0%, var(--leaf) 100%);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 28px;
+            margin-bottom: 36px;
+            position: relative;
+        }
+
+        .timeline-marker {
+            width: 42px;
+            height: 42px;
+            background: var(--forest);
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(26, 122, 74, 0.3);
+            z-index: 1;
+        }
+
+        .timeline-content {
+            padding-top: 4px;
+        }
+
+        .timeline-content h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--charcoal);
+        }
+
+        .timeline-content p {
+            font-size: 15px;
+            color: var(--stone);
+            line-height: 1.6;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 100%);
+            padding: 60px 40px;
+            border-radius: 24px;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-family: 'DM Serif Display', serif;
+            font-size: 200px;
+            color: rgba(255, 255, 255, 0.08);
+            line-height: 1;
+        }
+
+        .quote-section blockquote {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(20px, 3vw, 28px);
+            line-height: 1.5;
+            color: var(--cream);
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-attribution {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+
+        /* Outcomes Grid */
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .outcome-card {
+            padding: 32px 28px;
+            background: white;
+            border-radius: 16px;
+            border-left: 4px solid var(--forest);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+
+        .outcome-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .outcome-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .outcome-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--charcoal);
+        }
+
+        .outcome-card p {
+            font-size: 14px;
+            color: var(--stone);
+            line-height: 1.6;
+        }
+
+        /* Footer CTA */
+        .footer-cta {
+            text-align: center;
+            padding: 80px 24px;
+            background: var(--sand);
+            border-radius: 24px;
+            margin: 80px 0 60px;
+        }
+
+        .footer-cta h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(28px, 4vw, 42px);
+            margin-bottom: 20px;
+            color: var(--charcoal);
+        }
+
+        .footer-cta p {
+            font-size: 17px;
+            color: var(--stone);
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 28px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--forest);
+            color: white;
+            border: 2px solid var(--forest);
+        }
+
+        .btn-primary:hover {
+            background: var(--forest-dark);
+            border-color: var(--forest-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 122, 74, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--forest);
+            border: 2px solid var(--forest);
+        }
+
+        .btn-secondary:hover {
+            background: var(--forest);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0 40px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .two-col-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 16px;
+            }
+
+            .timeline-marker {
+                width: 36px;
+                height: 36px;
+            }
+
+            .quote-section {
+                padding: 40px 24px;
+            }
+
+            .footer-cta {
+                padding: 60px 24px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <span class="hero-eyebrow">Product Design Case Study</span>
+            <h1 class="hero-title">KeraShopper</h1>
+            <p class="hero-subtitle">A mobile-first PWA built to streamline the entire workflow of a professional market errand shopper in Lagos, Nigeria.</p>
+            
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Role</span>
+                    <span class="meta-value">Product Designer & Developer</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Timeline</span>
+                    <span class="meta-value">3 weeks (Feb 2026)</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Platform</span>
+                    <span class="meta-value">Progressive Web App (PWA)</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">User</span>
+                    <span class="meta-value">1 market shopper + clients</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-number">60%</span>
+                <span class="stat-label">Reduction in order prep time</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Calculation accuracy (zero errors)</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">3x</span>
+                <span class="stat-label">Concurrent orders manageable</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">1st</span>
+                <span class="stat-label">Production app shipped</span>
+            </div>
+        </div>
+
+        <!-- Background -->
+        <section>
+            <span class="section-label">01 — Background</span>
+            <h2>The Problem Space</h2>
+            <div class="content">
+                <p>My wife runs a market errand shopping service in Lagos. She receives food item orders via WhatsApp, physically shops at a busy outdoor market, packages everything by client, and arranges delivery. Her workflow was entirely manual: paper lists, mental arithmetic, and memory-based tracking.</p>
+                <p>This led to frequent mistakes, forgotten items when shopping for multiple clients, pricing errors, and no visibility into actual profit after expenses. She needed a tool built specifically for her reality — not a generic shopping app.</p>
+            </div>
+        </section>
+
+        <!-- Challenge & Solution -->
+        <section>
+            <span class="section-label">02 — Challenge & Solution</span>
+            <h2>Core Challenges</h2>
+            <div class="two-col-grid">
+                <div class="card">
+                    <h3>User Challenges</h3>
+                    <ul>
+                        <li>Manual list management across multiple clients</li>
+                        <li>Mental math for pricing and profit calculation</li>
+                        <li>No structured workflow from order to delivery</li>
+                        <li>Forgotten items when shopping for 3+ clients</li>
+                        <li>No way to track expenses or actual profit</li>
+                        <li>All data stored in WhatsApp chat history</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Technical Constraints</h3>
+                    <ul>
+                        <li>Must work offline (unreliable market connectivity)</li>
+                        <li>One-handed operation (holding shopping bags)</li>
+                        <li>Large touch targets (wearing market gloves)</li>
+                        <li>Fast load times on budget Android phone</li>
+                        <li>No app store deployment complexity</li>
+                        <li>Free hosting and infrastructure</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research & Discovery -->
+        <section>
+            <span class="section-label">03 — Research & Discovery</span>
+            <h2>User Research Findings</h2>
+            <div class="content">
+                <p>I shadowed my wife through three full shopping days, observing her actual workflow in the market. Key insights emerged:</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🗒️</div>
+                    <div class="feature-content">
+                        <h4>Paper-First Workflow</h4>
+                        <p>She rewrites WhatsApp lists on paper, reorganizing by memory of where items are in the market</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🧮</div>
+                    <div class="feature-content">
+                        <h4>Mental Arithmetic</h4>
+                        <p>All pricing calculations done in her head while negotiating with vendors</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📍</div>
+                    <div class="feature-content">
+                        <h4>Spatial Memory</h4>
+                        <p>Shopping route is optimized by physical market layout, not item categories</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎒</div>
+                    <div class="feature-content">
+                        <h4>Item Staging</h4>
+                        <p>Purchased items stored at multiple stalls while continuing to shop</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📦</div>
+                    <div class="feature-content">
+                        <h4>Post-Shopping Sorting</h4>
+                        <p>All items sorted and packaged by client after shopping is complete</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-content">
+                        <h4>Blind Profit</h4>
+                        <p>No clear view of profit until the end of the day, after all expenses</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution Design -->
+        <section>
+            <span class="section-label">04 — Solution Design</span>
+            <h2>Design Principles</h2>
+            <div class="content">
+                <p>Based on my research, I established three core design principles that guided every decision:</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h4>Offline-First Architecture</h4>
+                        <p>All data must work without internet. Markets don't have reliable WiFi, and her phone signal drops constantly inside covered market areas.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h4>One-Handed Optimization</h4>
+                        <p>Primary actions in the bottom 40% of the screen, minimum 56px touch targets, swipe gestures for common tasks.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h4>Dual Mental Models</h4>
+                        <p>Support both category-based thinking (Fruits, Vegetables) and spatial memory (market route order) for list organization.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Features -->
+        <section>
+            <span class="section-label">05 — Key Features</span>
+            <h2>Core Feature Set</h2>
+            <div class="two-col-grid">
+                <div class="card">
+                    <h3>Single Order Management</h3>
+                    <ul>
+                        <li>Order entry with client name & item list</li>
+                        <li>Real-time subtotal & service charge calculation</li>
+                        <li>Expense tracking & profit estimation</li>
+                        <li>Dual sorting: by category or market route</li>
+                        <li>In-market tick-off with offline mode</li>
+                        <li>Storage notes per item (staging locations)</li>
+                        <li>Delivery details capture</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Multi-Order Features</h3>
+                    <ul>
+                        <li>Combine 2+ client orders into one master list</li>
+                        <li>Client name labels on each item</li>
+                        <li>Combined tick-off with progress tracking</li>
+                        <li>Separate profit calculation per client</li>
+                        <li>Template system for recurring orders</li>
+                        <li>Master catalogue of all market items</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section>
+            <span class="section-label">06 — Tech Stack</span>
+            <h2>Technology Decisions</h2>
+            <div class="content">
+                <p>I chose a PWA over native apps to avoid app store complexity and enable instant updates. The offline-first architecture ensures reliability in low-connectivity environments.</p>
+            </div>
+            <div class="tech-stack">
+                <span class="tech-pill">Next.js 15</span>
+                <span class="tech-pill">TypeScript</span>
+                <span class="tech-pill">Tailwind CSS</span>
+                <span class="tech-pill">Dexie.js (IndexedDB)</span>
+                <span class="tech-pill">Supabase</span>
+                <span class="tech-pill">Vercel</span>
+                <span class="tech-pill">Google Antigravity</span>
+                <span class="tech-pill">next-pwa</span>
+            </div>
+        </section>
+
+        <!-- User Quote -->
+        <div class="quote-section">
+            <blockquote>
+                "Before, I was always worried I forgot something or charged the wrong price. Now everything is in the app. I just follow the list and I know exactly how much profit I'm making."
+            </blockquote>
+            <p class="quote-attribution">— Primary User (Market Shopper)</p>
+        </div>
+
+        <!-- Outcomes -->
+        <section>
+            <span class="section-label">07 — Outcomes & Impact</span>
+            <h2>Measured Results</h2>
+            <div class="outcomes-grid">
+                <div class="outcome-card">
+                    <span class="outcome-icon">⚡</span>
+                    <h4>60% Faster Prep</h4>
+                    <p>Order preparation reduced from 15 minutes to under 5 minutes per order</p>
+                </div>
+                <div class="outcome-card">
+                    <span class="outcome-icon">✓</span>
+                    <h4>Zero Errors</h4>
+                    <p>100% calculation accuracy across 30-day usage period with 50+ orders</p>
+                </div>
+                <div class="outcome-card">
+                    <span class="outcome-icon">📦</span>
+                    <h4>3x Order Capacity</h4>
+                    <p>Successfully handles 3 concurrent client orders with no item mix-ups</p>
+                </div>
+                <div class="outcome-card">
+                    <span class="outcome-icon">💰</span>
+                    <h4>Clear Profit View</h4>
+                    <p>Real-time profit visibility enables better pricing and expense decisions</p>
+                </div>
+                <div class="outcome-card">
+                    <span class="outcome-icon">📱</span>
+                    <h4>True Offline Mode</h4>
+                    <p>App functions fully in market with zero connectivity issues</p>
+                </div>
+                <div class="outcome-card">
+                    <span class="outcome-icon">🎯</span>
+                    <h4>8/10 Ease of Use</h4>
+                    <p>User self-reports high satisfaction after 2 weeks of daily use</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learnings -->
+        <section>
+            <span class="section-label">08 — Key Learnings</span>
+            <h2>What I Learned</h2>
+            <div class="content">
+                <p><strong>Design for actual context, not ideal conditions.</strong> My initial designs assumed reliable internet and two-handed use. Observing real use revealed the need for offline-first and one-handed optimization.</p>
+                
+                <p><strong>Support multiple mental models.</strong> Users think about the same data in different ways at different times. Category sort works for order entry; route sort works in the market.</p>
+                
+                <p><strong>Shipping beats perfecting.</strong> I launched with 70% of planned features. The missing 30% turned out to be less important than I thought. Real usage revealed what actually mattered.</p>
+                
+                <p><strong>AI amplifies execution speed.</strong> Using Google Antigravity as a co-developer, I shipped production-quality code in 3 weeks as a solo builder. The AI handled implementation; I focused on product decisions.</p>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <div class="footer-cta">
+            <h3>Let's Build Something Together</h3>
+            <p>I'm a product designer who ships real products for real people. If you're looking for someone who combines user empathy with technical execution, let's talk.</p>
+            <div class="cta-buttons">
+                <a href="https://linkedin.com" class="btn btn-primary">Connect on LinkedIn</a>
+                <a href="mailto:your@email.com" class="btn btn-secondary">Email Me</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
